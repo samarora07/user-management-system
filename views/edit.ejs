@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit</title>
+    <style>
+        body{
+            height: 0;
+            width: 0;
+            background-color: antiquewhite;
+        }
+          h2{
+            font-style: italic;
+          }
+          div{
+            text-align: center;
+            border: 2px solid black;
+            border-radius: 15px;
+            height:400px;
+            width: 400px;
+            margin-left: 500px;
+            margin-top: 100px;
+            background-color:bisque;
+          }
+          textarea{
+            width: 300px;
+            height: 50px;
+            border: 1px solid black;
+            border-radius: 5px;
+            font-size: bold;
+          }
+          input{
+            padding-top: 20px;
+            margin-top: 15px;
+            border: 1px solid black;
+            border-radius: 5px;
+            width: 300px;
+          }
+           button{
+            width:100px;
+            height: 50px;
+            border: 3px solid black;
+            border-radius: 8px;
+            color: blueviolet;
+            margin-top: 50px;
+            font-weight: bold;
+           }
+        
+    </style>
+</head>
+<body>
+    <div>
+    <h2>EDIT USERNAME :  <%= users.email %>  </h2>
+    <form method="post" action="/users/<%=users.id%>?_method=patch">
+        <textarea name="username"> <%=users.username %> </textarea>
+        <br>
+        <input type="password" name="password" placeholder=" enter your password" ><br>
+        <button>Edit</button>
+    </form>
+    </div>
+</body>
+</html>

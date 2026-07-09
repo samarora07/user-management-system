@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>show users</title>
+    <style>
+        body{
+            background-color: bisque;
+        }
+        table,tr,td,th{
+            border: 2px solid black;
+        }
+        button{
+            border-radius: 8px;
+            border:3px solid green;
+            
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>id</th>
+            <th>email</th>
+            <th>username</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+     <% for(user of users){ %>
+        <tr>
+        <td><%=user.id %></td>
+        <td><%=user.email %></td>
+        <td><%=user.username %></td>
+        <td>
+        <form method="get" action="/users/<%=user.id%>/edit">
+            <button>edit username</button>
+        </form>
+        </td>
+        <td>
+            <form id="deleteForm-<%= user.id %>"
+      method="POST"
+      action="/users/<%= user.id %>/delete?_method=DELETE">
+
+    <input type="hidden" name="formPass" id="pass-<%= user.id %>">
+
+    <button type="button" onclick="confirmDelete('<%= user.id %>')">
+        Delete User
+    </button>
+</form>
+        </td>
+        </tr>
+        <% } %>
+    </table>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+async function confirmDelete(id) {
+
+    const { value: password } = await Swal.fire({
+        title: "Enter Password",
+        input: "password",
+        inputLabel: "Password",
+        inputPlaceholder: "Enter your password",
+        showCancelButton: true,
+        confirmButtonText: "Delete"
+    });
+
+    if (password) {
+        document.getElementById("pass-" + id).value = password;
+        document.getElementById("deleteForm-" + id).submit();
+    }
+}
+</script>
